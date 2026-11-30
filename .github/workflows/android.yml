@@ -44,10 +44,10 @@ jobs:
 
       - name: Install Gradle
         run: |
-          curl -sL -o /tmp/gradle-8.8-bin.zip https://services.gradle.org/distributions/gradle-8.8-bin.zip
-          unzip -q /tmp/gradle-8.8-bin.zip -d /opt
-          echo "GRADLE_HOME=/opt/gradle-8.8" >> $GITHUB_ENV
-          echo "/opt/gradle-8.8/bin" >> $GITHUB_PATH
+          curl -sL -o /tmp/gradle-8.10.2-bin.zip https://services.gradle.org/distributions/gradle-8.10.2-bin.zip
+          unzip -q /tmp/gradle-8.10.2-bin.zip -d /opt
+          echo "GRADLE_HOME=/opt/gradle-8.10.2" >> $GITHUB_ENV
+          echo "/opt/gradle-8.10.2/bin" >> $GITHUB_PATH
 
       - name: Build debug APK
         run: gradle assembleDebug
