@@ -1,4 +1,4 @@
-package com.example.boxspread
+package com.calc.boxspread
 
 import java.time.LocalDate
 import java.time.temporal.ChronoUnit

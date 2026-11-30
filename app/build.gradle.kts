@@ -26,11 +26,11 @@ val releaseKeyPassword = System.getenv("RELEASE_KEY_PASSWORD")
     ?: ""
 
 android {
-    namespace = "com.example.boxspread"
+    namespace = "com.calc.boxspread"
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "com.example.boxspread"
+        applicationId = "com.calc.boxspread"
         minSdk = 24
         targetSdk = 35
         versionCode = 2

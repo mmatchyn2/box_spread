@@ -1,4 +1,4 @@
-package com.example.boxspread.ui
+package com.calc.boxspread.ui
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -15,7 +15,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.example.boxspread.BoxSpreadResult
+import com.calc.boxspread.BoxSpreadResult
 import java.text.NumberFormat
 import java.time.format.DateTimeFormatter
 

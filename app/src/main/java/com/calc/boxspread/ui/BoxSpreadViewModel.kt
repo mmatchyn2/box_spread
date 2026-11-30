@@ -1,14 +1,14 @@
-package com.example.boxspread.ui
+package com.calc.boxspread.ui
 
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.boxspread.BoxSpreadCalculator
-import com.example.boxspread.BoxSpreadResult
-import com.example.boxspread.MockQuoteService
-import com.example.boxspread.QuoteService
+import com.calc.boxspread.BoxSpreadCalculator
+import com.calc.boxspread.BoxSpreadResult
+import com.calc.boxspread.MockQuoteService
+import com.calc.boxspread.QuoteService
 import kotlinx.coroutines.launch
 import java.time.DayOfWeek
 import java.time.LocalDate

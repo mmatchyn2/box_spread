@@ -1,4 +1,4 @@
-package com.example.boxspread
+package com.calc.boxspread
 
 import org.junit.Test
 import org.junit.Assert.*

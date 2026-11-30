@@ -1,4 +1,4 @@
-package com.example.boxspread.ui.theme
+package com.calc.boxspread.ui.theme
 
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.*
