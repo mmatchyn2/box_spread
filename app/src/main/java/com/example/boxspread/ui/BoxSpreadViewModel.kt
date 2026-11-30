@@ -78,7 +78,7 @@ class BoxSpreadViewModel : ViewModel() {
 
             val k1Val = k1.toDoubleOrNull()
             val k2Val = k2.toDoubleOrNull()
-            val bench = benchmarkRate.toDoubleOrNull() ?: 0.0
+            val bench = (benchmarkRate.toDoubleOrNull() ?: 0.0) / 100.0
 
             if (k1Val == null || k2Val == null || k1Val <= 0 || k2Val <= k1Val) {
                 error = "Please enter valid strikes with 0 < K1 < K2."
@@ -140,7 +140,7 @@ class BoxSpreadViewModel : ViewModel() {
                 return@launch
             }
 
-            val bench = benchmarkRate.toDoubleOrNull() ?: 0.0
+            val bench = (benchmarkRate.toDoubleOrNull() ?: 0.0) / 100.0
             val scan = quoteService.findBestBoxSpread(underlying, expiration, bench)
 
             if (scan == null) {
