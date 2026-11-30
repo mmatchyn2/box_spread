@@ -4,10 +4,26 @@ plugins {
     alias(libs.plugins.kotlin.compose)
 }
 
-val storeFile = project.rootProject.file("keystore.jks")
-val storePassword = System.getenv("RELEASE_STORE_PASSWORD") ?: ""
-val keyAlias = System.getenv("RELEASE_KEY_ALIAS") ?: ""
-val keyPassword = System.getenv("RELEASE_KEY_PASSWORD") ?: ""
+import java.util.Properties
+
+val keystorePropertiesFile = rootProject.file("keystore.properties")
+val keystoreProperties = Properties().apply {
+    if (keystorePropertiesFile.exists()) {
+        keystorePropertiesFile.inputStream().use { load(it) }
+    }
+}
+
+val releaseStoreFile = keystoreProperties.getProperty("storeFile")?.let { rootProject.file(it) }
+    ?: rootProject.file("keystore.jks")
+val releaseStorePassword = System.getenv("RELEASE_STORE_PASSWORD")
+    ?: keystoreProperties.getProperty("storePassword")
+    ?: ""
+val releaseKeyAlias = System.getenv("RELEASE_KEY_ALIAS")
+    ?: keystoreProperties.getProperty("keyAlias")
+    ?: ""
+val releaseKeyPassword = System.getenv("RELEASE_KEY_PASSWORD")
+    ?: keystoreProperties.getProperty("keyPassword")
+    ?: ""
 
 android {
     namespace = "com.example.boxspread"
@@ -23,10 +39,10 @@ android {
 
     signingConfigs {
         create("release") {
-            storeFile = storeFile
-            storePassword = storePassword
-            keyAlias = keyAlias
-            keyPassword = keyPassword
+            storeFile = releaseStoreFile
+            storePassword = releaseStorePassword
+            keyAlias = releaseKeyAlias
+            keyPassword = releaseKeyPassword
         }
     }
 
