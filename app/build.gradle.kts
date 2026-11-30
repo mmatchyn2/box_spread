@@ -1,6 +1,7 @@
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
+    alias(libs.plugins.kotlin.compose)
 }
 
 val storeFile = project.rootProject.file("keystore.jks")
@@ -53,11 +54,7 @@ android {
     buildFeatures {
         compose = true
     }
-
-    composeOptions {
-        kotlinCompilerExtensionVersion = "1.6.8"
-    }
-
+ 
     packaging {
         resources {
             excludes += "/META-INF/{AL2.0,LGPL2.1}"

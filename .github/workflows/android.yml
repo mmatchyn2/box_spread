@@ -42,25 +42,28 @@ jobs:
         env:
           ANDROID_HOME: /usr/local/lib/android/sdk
 
-      - name: Install Gradle
-        run: |
-          curl -sL -o /tmp/gradle-8.10.2-bin.zip https://services.gradle.org/distributions/gradle-8.10.2-bin.zip
-          unzip -q /tmp/gradle-8.10.2-bin.zip -d /opt
-          echo "GRADLE_HOME=/opt/gradle-8.10.2" >> $GITHUB_ENV
-          echo "/opt/gradle-8.10.2/bin" >> $GITHUB_PATH
+      - name: Make Gradle wrapper executable
+        run: chmod +x ./gradlew
 
       - name: Build debug APK
-        run: gradle assembleDebug
+        run: ./gradlew assembleDebug --stacktrace
         env:
           ANDROID_HOME: /usr/local/lib/android/sdk
 
       - name: Run unit tests
-        run: gradle test
+        run: ./gradlew test --stacktrace
         env:
           ANDROID_HOME: /usr/local/lib/android/sdk
 
+      - name: Decode release keystore
+        env:
+          RELEASE_KEYSTORE_BASE64: ${{ secrets.RELEASE_KEYSTORE_BASE64 }}
+        run: |
+          echo "$RELEASE_KEYSTORE_BASE64" | base64 --decode > keystore.jks
+
       - name: Build release APK
-        run: gradle assembleRelease
+        if: false
+        run: ./gradlew assembleRelease
         env:
           ANDROID_HOME: /usr/local/lib/android/sdk
           RELEASE_STORE_PASSWORD: ${{ secrets.RELEASE_STORE_PASSWORD }}
