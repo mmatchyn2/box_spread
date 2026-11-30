@@ -56,17 +56,16 @@ jobs:
           ANDROID_HOME: /usr/local/lib/android/sdk
 
       - name: Decode release keystore
-        if: ${{ env.RELEASE_KEYSTORE_BASE64 != '' }}
+        if: ${{ secrets.RELEASE_KEYSTORE_BASE64 != '' }}
         env:
           RELEASE_KEYSTORE_BASE64: ${{ secrets.RELEASE_KEYSTORE_BASE64 }}
         run: |
           echo "$RELEASE_KEYSTORE_BASE64" | base64 --decode > keystore.jks
 
       - name: Build release AAB
-        if: ${{ env.RELEASE_KEYSTORE_BASE64 != '' }}
+        if: ${{ secrets.RELEASE_KEYSTORE_BASE64 != '' }}
         env:
           ANDROID_HOME: /usr/local/lib/android/sdk
-          RELEASE_KEYSTORE_BASE64: ${{ secrets.RELEASE_KEYSTORE_BASE64 }}
           RELEASE_STORE_PASSWORD: ${{ secrets.RELEASE_STORE_PASSWORD }}
           RELEASE_KEY_ALIAS: ${{ secrets.RELEASE_KEY_ALIAS }}
           RELEASE_KEY_PASSWORD: ${{ secrets.RELEASE_KEY_PASSWORD }}
@@ -80,9 +79,7 @@ jobs:
           retention-days: 30
 
       - name: Upload release AAB artifact
-        if: ${{ env.RELEASE_KEYSTORE_BASE64 != '' }}
-        env:
-          RELEASE_KEYSTORE_BASE64: ${{ secrets.RELEASE_KEYSTORE_BASE64 }}
+        if: ${{ secrets.RELEASE_KEYSTORE_BASE64 != '' }}
         uses: actions/upload-artifact@v4
         with:
           name: boxspread-release-aab
