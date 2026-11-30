@@ -3,25 +3,41 @@ plugins {
     alias(libs.plugins.kotlin.android)
 }
 
+val storeFile = project.rootProject.file("keystore.jks")
+val storePassword = System.getenv("RELEASE_STORE_PASSWORD") ?: ""
+val keyAlias = System.getenv("RELEASE_KEY_ALIAS") ?: ""
+val keyPassword = System.getenv("RELEASE_KEY_PASSWORD") ?: ""
+
 android {
     namespace = "com.example.boxspread"
-    compileSdk = 34
+    compileSdk = 35
 
     defaultConfig {
         applicationId = "com.example.boxspread"
-        minSdk = 21
-        targetSdk = 34
-        versionCode = 1
-        versionName = "1.0"
+        minSdk = 24
+        targetSdk = 35
+        versionCode = 2
+        versionName = "1.1.0"
+    }
+
+    signingConfigs {
+        create("release") {
+            storeFile = storeFile
+            storePassword = storePassword
+            keyAlias = keyAlias
+            keyPassword = keyPassword
+        }
     }
 
     buildTypes {
         release {
-            isMinifyEnabled = false
+            isMinifyEnabled = true
+            isShrinkResources = true
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
+            signingConfig = signingConfigs.getByName("release")
         }
     }
 
@@ -39,7 +55,7 @@ android {
     }
 
     composeOptions {
-        kotlinCompilerExtensionVersion = "1.5.8"
+        kotlinCompilerExtensionVersion = "1.6.8"
     }
 
     packaging {

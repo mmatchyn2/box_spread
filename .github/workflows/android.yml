@@ -38,16 +38,16 @@ jobs:
 
       - name: Install Android SDK components
         run: |
-          $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "platform-tools" "build-tools;34.0.0" "platforms;android-34"
+          $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "platform-tools" "build-tools;35.0.0" "platforms;android-35"
         env:
           ANDROID_HOME: /usr/local/lib/android/sdk
 
       - name: Install Gradle
         run: |
-          curl -sL -o /tmp/gradle-8.2-bin.zip https://services.gradle.org/distributions/gradle-8.2-bin.zip
-          unzip -q /tmp/gradle-8.2-bin.zip -d /opt
-          echo "GRADLE_HOME=/opt/gradle-8.2" >> $GITHUB_ENV
-          echo "/opt/gradle-8.2/bin" >> $GITHUB_PATH
+          curl -sL -o /tmp/gradle-8.8-bin.zip https://services.gradle.org/distributions/gradle-8.8-bin.zip
+          unzip -q /tmp/gradle-8.8-bin.zip -d /opt
+          echo "GRADLE_HOME=/opt/gradle-8.8" >> $GITHUB_ENV
+          echo "/opt/gradle-8.8/bin" >> $GITHUB_PATH
 
       - name: Build debug APK
         run: gradle assembleDebug
@@ -59,9 +59,24 @@ jobs:
         env:
           ANDROID_HOME: /usr/local/lib/android/sdk
 
+      - name: Build release APK
+        run: gradle assembleRelease
+        env:
+          ANDROID_HOME: /usr/local/lib/android/sdk
+          RELEASE_STORE_PASSWORD: ${{ secrets.RELEASE_STORE_PASSWORD }}
+          RELEASE_KEY_ALIAS: ${{ secrets.RELEASE_KEY_ALIAS }}
+          RELEASE_KEY_PASSWORD: ${{ secrets.RELEASE_KEY_PASSWORD }}
+
       - name: Upload debug APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: boxspread-apk
+          name: boxspread-debug-apk
           path: app/build/outputs/apk/debug/app-debug.apk
+          retention-days: 30
+
+      - name: Upload release APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: boxspread-release-apk
+          path: app/build/outputs/apk/release/app-release.apk
           retention-days: 30
