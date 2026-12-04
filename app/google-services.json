@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "304420757743",
+    "project_id": "boxspread-67974",
+    "storage_bucket": "boxspread-67974.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:304420757743:android:48c578d68fd5a8a292bb1a",
+        "android_client_info": {
+          "package_name": "com.calc.boxspread"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyADj-IewwZT7rJXQqkK3rWsbOZMa9wgeag"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

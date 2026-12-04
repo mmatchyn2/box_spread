@@ -40,7 +40,6 @@ captures/
 .externalNativeBuild
 
 # Google Services (for Android)
-google-services.json
 
 # Freeline
 freeline.py
