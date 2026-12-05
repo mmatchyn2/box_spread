@@ -32,6 +32,15 @@ fun BoxSpreadScreen(modifier: Modifier = Modifier) {
             .verticalScroll(rememberScrollState()),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
+        AdBanner(
+            adUnitId = "ca-app-pub-9611026959465262/9217053920",
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(50.dp),
+        )
+
+        Spacer(modifier = Modifier.height(16.dp))
+
         Text(
             text = "Box Spread Finder",
             style = MaterialTheme.typography.headlineMedium,
